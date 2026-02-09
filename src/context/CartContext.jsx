@@ -5,13 +5,12 @@ export const CartContext = createContext();
 const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
 
-  // ➕ Agregar pizza
   const addToCart = (pizza) => {
-    const found = cart.find((item) => item.id === pizza.id);
+    const found = cart.find(item => item.id === pizza.id);
 
     if (found) {
       setCart(
-        cart.map((item) =>
+        cart.map(item =>
           item.id === pizza.id
             ? { ...item, count: item.count + 1 }
             : item
@@ -22,15 +21,9 @@ const CartProvider = ({ children }) => {
     }
   };
 
-  // ➖ Quitar pizza
-  const removeFromCart = (id) => {
-    setCart(cart.filter((item) => item.id !== id));
-  };
-
-  // ➕➖ Modificar cantidad
   const increase = (id) => {
     setCart(
-      cart.map((item) =>
+      cart.map(item =>
         item.id === id ? { ...item, count: item.count + 1 } : item
       )
     );
@@ -39,14 +32,17 @@ const CartProvider = ({ children }) => {
   const decrease = (id) => {
     setCart(
       cart
-        .map((item) =>
+        .map(item =>
           item.id === id ? { ...item, count: item.count - 1 } : item
         )
-        .filter((item) => item.count > 0)
+        .filter(item => item.count > 0)
     );
   };
 
-  // 💰 Total
+  const removeFromCart = (id) => {
+    setCart(cart.filter(item => item.id !== id));
+  };
+
   const total = cart.reduce(
     (sum, item) => sum + item.price * item.count,
     0
@@ -54,7 +50,7 @@ const CartProvider = ({ children }) => {
 
   return (
     <CartContext.Provider
-      value={{ cart, addToCart, removeFromCart, increase, decrease, total }}
+      value={{ cart, addToCart, increase, decrease, removeFromCart, total }}
     >
       {children}
     </CartContext.Provider>

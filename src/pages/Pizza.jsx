@@ -1,28 +1,24 @@
 import { useParams } from "react-router-dom";
-import { useContext } from "react";
-import { PizzaContext } from "../context/PizzaContext";
+import { useEffect, useState } from "react";
 
 const Pizza = () => {
   const { id } = useParams();
-  const { getPizzaById, loading } = useContext(PizzaContext);
+  const [pizza, setPizza] = useState(null);
 
-  if (loading) return <p className="text-center mt-5">Cargando...</p>;
+  useEffect(() => {
+    fetch(`http://localhost:5000/api/pizzas/${id}`)
+      .then(res => res.json())
+      .then(data => setPizza(data));
+  }, [id]);
 
-  const pizza = getPizzaById(id);
-
-  if (!pizza) return <p className="text-center mt-5">Pizza no encontrada</p>;
+  if (!pizza) return <p className="text-center mt-5">Cargando...</p>;
 
   return (
     <div className="container my-5 text-center">
       <h1 className="text-capitalize mb-4">{pizza.name}</h1>
+      <img src={pizza.img} className="img-fluid mb-4" />
 
-      <img
-        src={pizza.img}
-        alt={pizza.name}
-        className="img-fluid rounded mb-4"
-      />
-
-      <p className="mb-3">{pizza.desc}</p>
+      <p>{pizza.desc}</p>
 
       <h5>Ingredientes:</h5>
       <ul className="list-unstyled">
@@ -37,4 +33,5 @@ const Pizza = () => {
 };
 
 export default Pizza;
+
 

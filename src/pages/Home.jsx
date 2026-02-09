@@ -1,37 +1,35 @@
 import { useContext } from "react";
 import { PizzaContext } from "../context/PizzaContext";
 import { CartContext } from "../context/CartContext";
+import { Link } from "react-router-dom";
 
 const Home = () => {
-  const { pizzas, loading } = useContext(PizzaContext);
+  const { pizzas } = useContext(PizzaContext);
   const { addToCart } = useContext(CartContext);
 
-  if (loading) return <p className="text-center mt-5">Cargando pizzas...</p>;
-
   return (
-    <div className="container mt-4">
-      <h1 className="text-center mb-4">🍕 Pizzería Mamma Mía</h1>
-
+    <div className="container my-5">
       <div className="row">
-        {pizzas.map((pizza) => (
-          <div key={pizza.id} className="col-md-4 mb-4">
+        {pizzas.map(pizza => (
+          <div className="col-md-4 mb-4" key={pizza.id}>
             <div className="card h-100 text-center">
-              <img
-                src={pizza.img}
-                className="card-img-top"
-                alt={pizza.name}
-              />
-
+              <img src={pizza.img} className="card-img-top" />
               <div className="card-body">
-                <h5 className="text-capitalize">{pizza.name}</h5>
-                <p className="fw-bold">${pizza.price}</p>
+                <h5 className="card-title text-capitalize">{pizza.name}</h5>
+                <p>Precio: ${pizza.price}</p>
 
-                <button
-                  className="btn btn-dark"
-                  onClick={() => addToCart(pizza)}
-                >
-                  Añadir 🛒
-                </button>
+                <div className="d-flex justify-content-center gap-2">
+                  <Link to={`/pizza/${pizza.id}`} className="btn btn-outline-dark">
+                    Ver más 👀
+                  </Link>
+                  <button
+                    className="btn btn-dark"
+                    onClick={() => addToCart(pizza)}
+                  >
+                    Añadir 🛒
+                  </button>
+                </div>
+
               </div>
             </div>
           </div>
